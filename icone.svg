@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Veille GS">
+  <rect width="512" height="512" rx="72" fill="#1b1a17"/>
+  <rect x="36" y="36" width="440" height="440" rx="40" fill="none" stroke="#f2eee3" stroke-width="10"/>
+  <rect x="64" y="300" width="384" height="26" fill="#e08a3c"/>
+  <text x="256" y="262" text-anchor="middle" font-family="Bahnschrift, 'DIN Alternate', 'Arial Narrow', Arial, sans-serif" font-weight="700" font-size="210" fill="#f2eee3" letter-spacing="4">GS</text>
+  <text x="256" y="392" text-anchor="middle" font-family="Bahnschrift, 'DIN Alternate', 'Arial Narrow', Arial, sans-serif" font-weight="700" font-size="48" fill="#f2eee3" letter-spacing="10">S160</text>
+</svg>

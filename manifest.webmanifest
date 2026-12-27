@@ -1,0 +1,16 @@
+{
+  "name": "Veille GS — Lexus GS300 / GS430 S160",
+  "short_name": "Veille GS",
+  "description": "Veille des annonces Lexus GS300 / GS430 (S160) en Europe et estimation du coût d'importation.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2eee3",
+  "theme_color": "#1b1a17",
+  "icons": [
+    {"src": "./icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "./icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+  ]
+}

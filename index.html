@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f2eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+<title>Veille GS - Lexus GS300 / GS430 S160 & même esprit</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icone.svg" type="image/svg+xml">
+<style>
+:root{
+  --papier:#f2eee3; --fiche:#fbf9f3; --encre:#1b1a17; --douce:#5a554a; --trait:#d3ccba; --trait-fort:#a89f8a;
+  --signal:#a8430f; --ok:#1c6b46; --limite:#855600; --danger:#a4271d; --info:#1f4e79;
+  --teinte-ok:rgba(28,107,70,.09); --teinte-limite:rgba(133,86,0,.10); --teinte-danger:rgba(164,39,29,.09);
+  --police-titre:'Bahnschrift','DIN Alternate','Roboto Condensed','Arial Narrow','Segoe UI',sans-serif;
+  --police-texte:'Segoe UI','Roboto','Helvetica Neue',Arial,sans-serif;
+  --police-code:'Cascadia Mono','Consolas','SF Mono','Roboto Mono',ui-monospace,monospace;
+  --t-1:12px; --t-2:14px; --t-3:16px; --t-4:20px; --t-5:28px;
+  --e-1:4px; --e-2:8px; --e-3:12px; --e-4:16px; --e-5:24px; --e-6:32px;
+  --rayon:2px; --cible:44px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --papier:#121210; --fiche:#1b1a17; --encre:#efeade; --douce:#b3ac9c; --trait:#38352d; --trait-fort:#5d5849;
+    --signal:#ef9a5a; --ok:#74cc9b; --limite:#e3b65e; --danger:#f2907f; --info:#93bfea;
+    --teinte-ok:rgba(116,204,155,.10); --teinte-limite:rgba(227,182,94,.10); --teinte-danger:rgba(242,144,127,.10);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--police-texte);font-size:var(--t-3);line-height:1.45;overflow-x:hidden;max-width:100vw}
+h1,h2,h3{font-family:var(--police-titre);font-weight:700;margin:0;line-height:1.15}
+a{color:var(--info)}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+code,.mono{font-family:var(--police-code);font-variant-numeric:tabular-nums}
+.pile{max-width:760px;margin:0 auto;padding:0 var(--e-3) var(--e-6)}
+/* ---------- en-tête ---------- */
+.entete{padding:var(--e-4) 0 var(--e-2);border-bottom:2px solid var(--encre);position:relative}
+.entete::after{content:"";display:block;height:3px;margin-top:3px;background:repeating-linear-gradient(90deg,var(--signal) 0 14px,transparent 14px 22px)}
+.entete-haut{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--e-3)}
+.marque h1{font-size:var(--t-5);letter-spacing:.01em;font-weight:700}
+.marque h1 span{color:var(--signal)}
+.marque p{margin:2px 0 0;font-size:var(--t-1);color:var(--douce);text-transform:uppercase;letter-spacing:.09em}
+.entete-date{text-align:right;font-family:var(--police-code);font-size:var(--t-1);color:var(--douce);white-space:nowrap}
+.entete-date b{display:block;color:var(--encre);font-size:var(--t-2)}
+.bouton-lien{background:none;border:0;padding:0;color:var(--info);text-decoration:underline;cursor:pointer;min-height:var(--cible);min-width:var(--cible);font-size:var(--t-1)}
+.alerte{margin:var(--e-3) 0 0;padding:var(--e-3);border-left:4px solid var(--danger);background:var(--teinte-danger);font-size:var(--t-2)}
+.alerte b{font-family:var(--police-titre)}
+.synthese{margin:var(--e-3) 0 0;font-size:var(--t-2);color:var(--douce)}
+.synthese b{color:var(--encre);font-weight:600}
+.synthese .sep{color:var(--trait-fort);padding:0 2px}
+/* ---------- onglets ---------- */
+.onglets{display:flex;flex-wrap:wrap;gap:0 var(--e-1);border-bottom:1px solid var(--trait);margin-top:var(--e-2);min-width:0}
+.onglet{background:none;border:0;border-bottom:3px solid transparent;padding:0 var(--e-2);min-height:var(--cible);font-family:var(--police-titre);font-size:var(--t-2);letter-spacing:.02em;color:var(--douce);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-align:left;max-width:100%}
+.onglet .n{font-family:var(--police-code);font-size:var(--t-1);background:var(--trait);color:var(--encre);padding:1px 6px;border-radius:var(--rayon)}
+.onglet[aria-current="page"]{color:var(--encre);border-bottom-color:var(--signal)}
+.onglet[aria-current="page"] .n{background:var(--encre);color:var(--papier)}
+/* ---------- contrôles ---------- */
+.controles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--e-2);padding:var(--e-3) 0 var(--e-2)}
+.controles label{display:flex;flex-direction:column;gap:2px;font-size:var(--t-1);color:var(--douce);min-width:0}
+.controles select{min-height:var(--cible);min-width:0;max-width:100%;background:var(--fiche);border:1px solid var(--trait-fort);border-radius:var(--rayon);padding:0 var(--e-2);font-size:var(--t-2);width:100%}
+.controles .large{grid-column:1 / -1}
+.bascule{min-height:var(--cible);background:var(--fiche);border:1px solid var(--trait-fort);border-radius:var(--rayon);padding:0 var(--e-3);font-size:var(--t-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.bascule[aria-pressed="true"]{background:var(--encre);color:var(--papier);border-color:var(--encre)}
+.note-vue{font-size:var(--t-1);color:var(--douce);margin:0 0 var(--e-2)}
+/* ---------- fiches ---------- */
+.liste{display:flex;flex-direction:column}
+.fiche{display:grid;grid-template-columns:104px 1fr;gap:var(--e-3);padding:var(--e-4) 0;border-bottom:1px solid var(--trait)}
+.fiche:first-child{border-top:1px solid var(--trait)}
+.media{position:relative;width:104px;aspect-ratio:4/3;background:var(--trait);border-radius:var(--rayon);overflow:hidden;align-self:start}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media .sans-photo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--douce);font-family:var(--police-titre);padding:4px}
+.corps{min-width:0}
+.etat-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-2);margin-bottom:2px}
+.modele{font-family:var(--police-titre);font-size:var(--t-4);font-weight:700;letter-spacing:.01em}
+.gen{font-family:var(--police-code);font-size:var(--t-1);border:1px solid var(--trait-fort);padding:0 5px;border-radius:var(--rayon);color:var(--douce)}
+.gen--a-confirmer{border-color:var(--limite);color:var(--limite)}
+.gen--extension{border-color:var(--info);color:var(--info)}
+.titre{margin:0;font-size:var(--t-2);font-weight:600;overflow-wrap:anywhere}
+.specs{margin:2px 0 0;font-size:var(--t-2);color:var(--douce);font-variant-numeric:tabular-nums}
+.specs b{color:var(--encre);font-weight:600}
+.lieu{margin:0;font-size:var(--t-2);color:var(--douce)}
+.bloc-prix{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-2);margin-top:var(--e-2)}
+.prix{font-family:var(--police-code);font-size:var(--t-4);font-weight:700;letter-spacing:-.01em}
+.prix small{font-family:var(--police-texte);font-size:var(--t-1);font-weight:400;color:var(--douce);letter-spacing:0}
+.tampon{display:inline-block;font-family:var(--police-titre);font-weight:700;font-size:11px;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border:2px solid currentColor;border-radius:var(--rayon);transform:rotate(-2deg);white-space:nowrap}
+.tampon--ok{color:var(--ok);background:var(--teinte-ok)}
+.tampon--limite{color:var(--limite);background:var(--teinte-limite)}
+.tampon--proche{color:var(--info)}
+.tampon--hors{color:var(--douce)}
+.tampon--ecart{color:var(--danger);background:var(--teinte-danger)}
+.tampon--disparue{color:var(--douce);border-style:dashed}
+.total{margin:var(--e-2) 0 0;font-size:var(--t-2)}
+.total b{font-family:var(--police-code);font-size:var(--t-3)}
+.total em{font-style:normal;color:var(--douce);font-size:var(--t-1)}
+.motif{margin:4px 0 0;font-size:var(--t-2);color:var(--encre)}
+.motif span{color:var(--douce)}
+.drapeaux{display:flex;flex-wrap:wrap;gap:6px;margin:var(--e-2) 0 0;padding:0;list-style:none}
+.drapeau{font-size:var(--t-1);border:1px solid var(--trait-fort);border-radius:var(--rayon);padding:1px 6px;color:var(--douce)}
+.drapeau--ecart{border-color:var(--danger);color:var(--danger);background:var(--teinte-danger)}
+.drapeau--alerte{border-color:var(--limite);color:var(--limite);background:var(--teinte-limite)}
+.evol{margin:6px 0 0;font-size:var(--t-1);color:var(--limite)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--e-2);margin-top:var(--e-3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--cible);padding:0 var(--e-4);border-radius:var(--rayon);font-family:var(--police-titre);font-size:var(--t-2);letter-spacing:.03em;text-decoration:none;border:1px solid var(--encre);background:var(--encre);color:var(--papier);cursor:pointer}
+.btn--second{border-color:var(--trait-fort);background:var(--fiche);color:var(--encre);padding:0 var(--e-3)}
+.btn--second[aria-pressed="true"]{border-color:var(--signal);color:var(--signal)}
+.btn--rond{min-width:var(--cible);padding:0}
+details{margin-top:var(--e-3);font-size:var(--t-2)}
+summary{min-height:var(--cible);display:flex;align-items:center;cursor:pointer;color:var(--info);text-decoration:underline;font-size:var(--t-2)}
+summary::marker{color:var(--douce)}
+.detail{padding:var(--e-2) 0 0}
+.table-couts{width:100%;border-collapse:collapse;font-size:var(--t-1);margin-bottom:var(--e-2);table-layout:fixed}
+.table-couts td{padding:4px 0;border-bottom:1px dotted var(--trait);vertical-align:top;overflow-wrap:anywhere}
+.table-couts td:first-child{padding-right:var(--e-2)}
+.table-couts td:last-child{text-align:right;font-family:var(--police-code);white-space:nowrap;font-variant-numeric:tabular-nums}
+.table-couts tr.total td{font-weight:700;border-bottom:0;padding-top:6px}
+.extrait{margin:0 0 var(--e-2);padding:var(--e-2) var(--e-3);border-left:3px solid var(--trait-fort);background:var(--fiche);color:var(--encre);font-size:var(--t-2);overflow-wrap:anywhere;white-space:pre-line}
+.meta{font-size:var(--t-1);color:var(--douce);margin:0}
+.meta b{color:var(--encre);font-weight:600}
+/* ---------- suivi ---------- */
+.suivi h2{font-size:var(--t-4);margin:var(--e-5) 0 var(--e-2);padding-bottom:4px;border-bottom:1px solid var(--trait)}
+.suivi h2:first-child{margin-top:var(--e-4)}
+.suivi p,.suivi li{font-size:var(--t-2)}
+.suivi ul{padding-left:18px;margin:var(--e-1) 0}
+.semaines{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.semaine{font-family:var(--police-code);font-size:var(--t-1);padding:3px 7px;border-radius:var(--rayon);border:1px solid var(--trait-fort)}
+.semaine--fait{background:var(--teinte-ok);border-color:var(--ok)}
+.semaine--non{background:var(--teinte-danger);border-color:var(--danger)}
+.tab-sources{list-style:none;padding:0;margin:0}
+.tab-sources li{padding:var(--e-2) 0;border-bottom:1px dotted var(--trait);display:grid;grid-template-columns:1fr auto;gap:2px var(--e-2)}
+.tab-sources .nom{font-weight:600}
+.tab-sources .msg{grid-column:1 / -1;color:var(--douce);font-size:var(--t-1)}
+.tab-sources a,.suivi a{display:inline-block;padding:4px 0}
+.etat{font-family:var(--police-code);font-size:var(--t-1);text-transform:uppercase;padding:1px 6px;border-radius:var(--rayon);border:1px solid currentColor;white-space:nowrap}
+.etat--ok{color:var(--ok)} .etat--bloque{color:var(--danger)} .etat--panne,.etat--erreur{color:var(--limite)} .etat--partiel{color:var(--limite)} .etat--non{color:var(--douce)}
+.table-hyp{width:100%;border-collapse:collapse;font-size:var(--t-1)}
+.table-hyp td,.table-hyp th{padding:4px 0;border-bottom:1px dotted var(--trait);text-align:left;vertical-align:top}
+.table-hyp td:last-child,.table-hyp th:last-child{text-align:right;font-family:var(--police-code);white-space:nowrap}
+.passes{list-style:none;padding:0;margin:0;font-size:var(--t-1)}
+.passes li{padding:4px 0;border-bottom:1px dotted var(--trait);font-family:var(--police-code)}
+.vide{padding:var(--e-5) 0;color:var(--douce);font-size:var(--t-2);border-bottom:1px solid var(--trait)}
+.pied{margin-top:var(--e-6);padding-top:var(--e-3);border-top:1px solid var(--trait);font-size:var(--t-1);color:var(--douce)}
+@media (max-width:420px){
+  .fiche{grid-template-columns:84px 1fr;gap:var(--e-2)}
+  .media{width:84px}
+  .prix{font-size:var(--t-4)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="pile">
+  <header class="entete">
+    <div class="entete-haut">
+      <div class="marque">
+        <h1>VEILLE <span>GS</span></h1>
+        <p>Priorité GS S160 (1997–2005) · même esprit : LS, IS, Genesis V6, concurrentes</p>
+      </div>
+      <div class="entete-date">
+        <b id="date-passe">—</b>
+        <span id="age-passe"></span><br>
+        <button type="button" class="bouton-lien" id="rafraichir">rafraîchir</button>
+      </div>
+    </div>
+    <div id="alertes" aria-live="polite"></div>
+    <p class="synthese" id="synthese">Chargement…</p>
+  </header>
+
+  <nav class="onglets" aria-label="Vues">
+    <button type="button" class="onglet" data-vue="selection" aria-current="page">Sélection S160 <span class="n" id="n-selection">0</span></button>
+    <button type="button" class="onglet" data-vue="extension">Même esprit <span class="n" id="n-extension">0</span></button>
+    <button type="button" class="onglet" data-vue="ecartees">Écartées / hors budget <span class="n" id="n-ecartees">0</span></button>
+    <button type="button" class="onglet" data-vue="disparues">Disparues <span class="n" id="n-disparues">0</span></button>
+    <button type="button" class="onglet" data-vue="suivi">Suivi</button>
+  </nav>
+
+  <div class="controles" id="controles">
+    <label>Tri
+      <select id="tri">
+        <option value="pertinence">Pertinence (verdict, alertes, km)</option>
+        <option value="marque">Marque (A→Z), puis pertinence</option>
+        <option value="total">Total estimé croissant</option>
+        <option value="km">Kilométrage croissant</option>
+        <option value="annee">Année récente d'abord</option>
+        <option value="nouveautes">Nouveautés d'abord</option>
+      </select>
+    </label>
+    <label>Marque
+      <select id="filtre-marque"><option value="">Toutes</option></select>
+    </label>
+    <label>Modèle
+      <select id="filtre-modele"><option value="">Tous</option></select>
+    </label>
+    <label>Pays
+      <select id="filtre-pays"><option value="">Tous</option></select>
+    </label>
+    <label>Suivi
+      <button type="button" class="bascule" id="filtre-favoris" aria-pressed="false">★ Favoris seulement</button>
+    </label>
+  </div>
+  <p class="note-vue" id="note-vue"></p>
+  <main id="contenu" aria-live="polite"></main>
+  <footer class="pied" id="pied"></footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var etat = {data:null, vue:"selection", tri:"pertinence", marque:"", modele:"", pays:"", favoris:false};
+  var VUES = ["selection", "extension", "ecartees", "disparues", "suivi"];
+  (function(){
+    var h = (location.hash || "").replace(/^#/, "");
+    if (VUES.indexOf(h) >= 0) etat.vue = h;
+  })();
+  var CLE_FAV = "veille-lexus-favoris-v1";
+  var favoris = new Set();
+  try { JSON.parse(localStorage.getItem(CLE_FAV) || "[]").forEach(function(x){ if (typeof x === "string") favoris.add(x); }); } catch(e){}
+
+  function sauverFavoris(){ try { localStorage.setItem(CLE_FAV, JSON.stringify(Array.from(favoris))); } catch(e){} }
+  function $(s, r){ return (r || document).querySelector(s); }
+  function el(tag, attrs){
+    var e = document.createElement(tag), k, v;
+    if (attrs) for (k in attrs){
+      v = attrs[k];
+      if (v === null || v === undefined || v === false) continue;
+      if (k === "class") e.className = v;
+      else if (k === "text") e.textContent = String(v);
+      else if (k.indexOf("on") === 0 && typeof v === "function") e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? "" : String(v));
+    }
+    for (var i = 2; i < arguments.length; i++){
+      var kid = arguments[i];
+      if (kid === null || kid === undefined || kid === false) continue;
+      if (Array.isArray(kid)){ kid.forEach(function(x){ if (x !== null && x !== undefined && x !== false) e.append(x instanceof Node ? x : document.createTextNode(String(x))); }); }
+      else e.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    }
+    return e;
+  }
+  function urlSure(u){
+    if (typeof u !== "string") return null;
+    u = u.trim();
+    if (!/^https?:\/\/[^\s<>"']+$/i.test(u)) return null;   // javascript:, data:, etc. refusés
+    return u;
+  }
+  function nomModele(c){
+    var m = c.modele || "", b = c.marque || "";
+    if (!m) return b || "Modèle ?";
+    if (!b || m.toLowerCase().indexOf(b.toLowerCase()) === 0) return m;
+    return b + " " + m;
+  }
+  function fmtInt(n){ return (n === null || n === undefined || isNaN(n)) ? "non précisé" : new Intl.NumberFormat("fr-FR").format(Math.round(n)); }
+  function fmtEur(n){ return (n === null || n === undefined || isNaN(n)) ? "non précisé" : fmtInt(n) + "\u00a0€"; }
+  function fmtKm(n){ return (n === null || n === undefined) ? "km non précisé" : fmtInt(n) + "\u00a0km"; }
+  function fmtDate(iso){
+    if (!iso) return "—";
+    var d = new Date(iso);
+    if (isNaN(d)) return String(iso).slice(0, 10);
+    return new Intl.DateTimeFormat("fr-FR", {day:"2-digit", month:"short", year:"numeric"}).format(d);
+  }
+  function fmtDateHeure(iso){
+    if (!iso) return "—";
+    var d = new Date(iso);
+    if (isNaN(d)) return String(iso);
+    return new Intl.DateTimeFormat("fr-FR", {day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit"}).format(d);
+  }
+  function libResultat(r){ return r === "echec" ? "échec" : (r || ""); }
+  function joursDepuis(iso){
+    var d = new Date(iso); if (isNaN(d)) return null;
+    return Math.floor((Date.now() - d.getTime()) / 86400000);
+  }
+  function classeVerdict(v){
+    return v === "Dans le budget" ? "ok" : v === "Limite" ? "limite" : v === "Proche, justifié" ? "proche" : "hors";
+  }
+  function libelleGeneration(c){
+    if (c.generation === "S160") return "S160";
+    if (c.generation === "S190") return "S190 — même esprit";
+    if (c.generation === "à confirmer") return "génération à confirmer";
+    if (c.generation === "extension") return "Même esprit";
+    return c.generation || "";
+  }
+  function classeGen(c){
+    if (c.generation === "à confirmer") return "gen gen--a-confirmer";
+    if (c.generation === "extension") return "gen gen--extension";
+    return "gen";
+  }
+
+  /* ---------- données dérivées ---------- */
+  function cartesVue(vue){
+    var d = etat.data; if (!d) return [];
+    if (vue === "selection") return d.cartes.filter(function(c){ return c.vue === "selection"; });
+    if (vue === "extension") return d.cartes.filter(function(c){ return c.vue === "extension"; });
+    if (vue === "ecartees") return d.cartes.filter(function(c){ return c.vue === "hors_budget" || c.vue === "a_confirmer" || c.vue === "ecartee"; });
+    if (vue === "disparues") return (d.disparues || []).slice();
+    return [];
+  }
+  var RANG_VERDICT = {"Dans le budget":0, "Limite":1, "Proche, justifié":2, "Hors budget":3, "Prix inconnu":4};
+  function trier(liste){
+    var t = etat.tri, arr = liste.slice();
+    function totalHaut(c){ return c.total ? c.total.haut : Infinity; }
+    function parPertinence(a, b){
+      if (etat.vue === "ecartees"){
+        var ra = a.vue === "a_confirmer" ? 0 : a.vue === "hors_budget" ? 1 : 2;
+        var rb = b.vue === "a_confirmer" ? 0 : b.vue === "hors_budget" ? 1 : 2;
+        if (ra !== rb) return ra - rb;
+      }
+      var da = RANG_VERDICT[a.verdict], db = RANG_VERDICT[b.verdict];
+      if (da !== db) return (da === undefined ? 9 : da) - (db === undefined ? 9 : db);
+      var aa = a.nb_alertes || 0, ab = b.nb_alertes || 0;
+      if (aa !== ab) return aa - ab;
+      return (a.km === null || a.km === undefined ? Infinity : a.km) - (b.km === null || b.km === undefined ? Infinity : b.km);
+    }
+    if (t === "pertinence"){
+      arr.sort(parPertinence);
+    } else if (t === "marque"){
+      arr.sort(function(a, b){
+        var ma = a.marque || "", mb = b.marque || "";
+        if (ma !== mb) return ma.localeCompare(mb, "fr");
+        return parPertinence(a, b);
+      });
+    } else if (t === "total"){
+      arr.sort(function(a,b){ return totalHaut(a) - totalHaut(b); });
+    } else if (t === "km"){
+      arr.sort(function(a,b){ return (a.km === null || a.km === undefined ? Infinity : a.km) - (b.km === null || b.km === undefined ? Infinity : b.km); });
+    } else if (t === "annee"){
+      arr.sort(function(a,b){ return (b.annee || 0) - (a.annee || 0); });
+    } else if (t === "nouveautes"){
+      arr.sort(function(a,b){
+        if (!!b.nouveau !== !!a.nouveau) return b.nouveau ? 1 : -1;
+        return String(b.premiere_vue || "").localeCompare(String(a.premiere_vue || ""));
+      });
+    }
+    return arr;
+  }
+  function filtrer(liste){
+    return liste.filter(function(c){
+      if (etat.marque && (c.marque || "") !== etat.marque) return false;
+      if (etat.modele && c.modele !== etat.modele) return false;
+      if (etat.pays && c.pays !== etat.pays) return false;
+      if (etat.favoris && !favoris.has(c.id)) return false;
+      return true;
+    });
+  }
+
+  /* ---------- rendu d'une fiche ---------- */
+  function blocPhoto(c){
+    var wrap = el("div", {class:"media"});
+    var ph = el("span", {class:"sans-photo", text:(c.modele || "Annonce")});
+    var u = urlSure(c.photo);
+    if (u){
+      var img = el("img", {alt:"Photo de l'annonce : " + (c.titre || c.modele || ""), referrerpolicy:"no-referrer", loading:"lazy", decoding:"async", src:u});
+      img.addEventListener("error", function(){ img.remove(); wrap.append(ph); });
+      wrap.append(img);
+    } else {
+      wrap.append(ph);
+    }
+    return wrap;
+  }
+  function ligneSpecs(c){
+    var parts = [];
+    parts.push(nomModele(c));
+    if (c.moteur) parts.push(c.moteur);
+    if (c.ch) parts.push(fmtInt(c.ch) + "\u00a0ch");
+    parts.push(c.annee ? String(c.annee) : "année non précisée");
+    parts.push(fmtKm(c.km));
+    var p = el("p", {class:"specs"});
+    p.append(el("b", {text:parts[0]}));
+    p.append(document.createTextNode(" · " + parts.slice(1).join(" · ")));
+    if (c.carburant) p.append(document.createTextNode(" · " + c.carburant));
+    if (c.boite) p.append(document.createTextNode(" · " + c.boite));
+    return p;
+  }
+  function blocPrix(c){
+    var wrap = el("div", {class:"bloc-prix"});
+    var prixTxt;
+    if (c.prix_eur === null || c.prix_eur === undefined){
+      prixTxt = c.type_prix === "enchere" ? "Mise à prix non précisée" : "Prix non précisé";
+    } else {
+      var prefixe = c.type_prix === "enchere" ? "Prix de départ (enchère) : " : "";
+      prixTxt = prefixe + fmtEur(c.prix_eur);
+    }
+    var prixEl = el("span", {class:"prix", text:prixTxt});
+    if (c.prix !== null && c.prix !== undefined && (c.devise || "EUR") !== "EUR"){
+      prixEl.append(el("small", {text:" (" + fmtInt(c.prix) + " " + c.devise + ")"}));
+    }
+    wrap.append(prixEl);
+    if (c.statut && c.statut !== "active"){
+      var lib = c.statut === "supprimee" ? "Supprimée" : "Possiblement supprimée";
+      wrap.append(el("span", {class:"tampon tampon--disparue", text:lib}));
+    } else if (c.a_ecarter){
+      wrap.append(el("span", {class:"tampon tampon--ecart", text:"À écarter"}));
+    } else if (c.verdict){
+      wrap.append(el("span", {class:"tampon tampon--" + classeVerdict(c.verdict), text:c.verdict}));
+    }
+    return wrap;
+  }
+  function blocTotal(c){
+    if (!c.total) return el("p", {class:"total"}, "Total importé : ", el("b", {text:"non précisé"}), " ", el("em", {text:"(prix inconnu)"}));
+    var p = el("p", {class:"total"});
+    p.append("Total importé estimé : ", el("b", {text:fmtEur(c.total.bas) + " – " + fmtEur(c.total.haut)}), " ", el("em", {text:"estimation"}));
+    if (c.verdict === "Proche, justifié" && c.verdict_raisons && c.verdict_raisons.length){
+      p.append(el("br"), el("span", {class:"motif"}, "Justification : " + c.verdict_raisons.join(" · ")));
+    }
+    return p;
+  }
+  function blocDrapeaux(c){
+    if (!c.drapeaux_libelles || !c.drapeaux_libelles.length) return null;
+    var ul = el("ul", {class:"drapeaux", "aria-label":"Drapeaux détectés dans l'annonce"});
+    var ecart = c.raisons_ecart || [];
+    var alertes = c.alertes || [];
+    c.drapeaux_libelles.forEach(function(lib){
+      var cl = "drapeau";
+      if (ecart.indexOf(lib) >= 0) cl += " drapeau--ecart";
+      else if (alertes.indexOf(lib) >= 0) cl += " drapeau--alerte";
+      ul.append(el("li", {class:cl, text:lib}));
+    });
+    return ul;
+  }
+  function blocEvolution(c){
+    var h = c.histo_prix || [];
+    if (h.length < 2) return null;
+    var a = h[h.length - 2].prix_eur, b = h[h.length - 1].prix_eur;
+    if (a === null || b === null || a === undefined || b === undefined || a === b) return null;
+    var txt = b < a ? "Prix en baisse : " + fmtEur(a) + " → " + fmtEur(b) + " (" + fmtDate(h[h.length - 1].date) + ")"
+                    : "Prix en hausse : " + fmtEur(a) + " → " + fmtEur(b) + " (" + fmtDate(h[h.length - 1].date) + ")";
+    return el("p", {class:"evol", text:txt});
+  }
+  function blocActions(c){
+    var zone = el("div", {class:"actions"});
+    var liens = (c.liens || []).map(function(l){ return {nom:l.nom || l.source || "Annonce", url:urlSure(l.url)}; }).filter(function(l){ return !!l.url; });
+    liens.forEach(function(l, i){
+      zone.append(el("a", {class:"btn" + (i > 0 ? " btn--second" : ""), href:l.url, target:"_blank", rel:"noopener noreferrer", text:(i === 0 ? "Voir l'annonce" : "Voir sur " + l.nom)}));
+    });
+    var fav = favoris.has(c.id);
+    var bf = el("button", {type:"button", class:"btn btn--second", "aria-pressed":fav ? "true" : "false", "aria-label":"Suivre cette annonce (favori)", text:fav ? "★ Suivie" : "☆ Suivre"});
+    bf.addEventListener("click", function(){
+      if (favoris.has(c.id)) favoris.delete(c.id); else favoris.add(c.id);
+      sauverFavoris();
+      var now = favoris.has(c.id);
+      bf.setAttribute("aria-pressed", now ? "true" : "false");
+      bf.textContent = now ? "★ Suivie" : "☆ Suivre";
+      if (etat.favoris) rendre();
+    });
+    zone.append(bf);
+    return zone;
+  }
+  function blocDetails(c){
+    var det = el("details");
+    det.append(el("summary", {text:"Détail des coûts, extrait et dates"}));
+    var zone = el("div", {class:"detail"});
+    if (c.total && c.total.postes){
+      var table = el("table", {class:"table-couts"});
+      var tb = el("tbody");
+      c.total.postes.forEach(function(p){
+        tb.append(el("tr", null, el("td", {text:p.libelle}), el("td", {text:(Math.round(p.bas) === Math.round(p.haut)) ? fmtEur(p.bas) : fmtInt(p.bas) + " – " + fmtInt(p.haut) + "\u00a0€"})));
+      });
+      tb.append(el("tr", {class:"total"}, el("td", {text:"Total estimé"}), el("td", {text:fmtInt(c.total.bas) + " – " + fmtInt(c.total.haut) + "\u00a0€"})));
+      table.append(tb);
+      zone.append(table);
+      zone.append(el("p", {class:"meta", text:"Estimation indicative (transport, carte grise, COC, contrôle technique, transit, douane/TVA le cas échéant). Non compris : remise en état, courroie, pneus, imprévus, trajet de visite. TVA et droits de douane nuls pour un véhicule d'occasion UE (> 6 mois, > 6 000 km) ; Norvège : 10 % de droits puis 20 % de TVA. Malus CO2 nul si 1re immatriculation avant 2015."}));
+    }
+    if (c.extrait){
+      zone.append(el("p", {class:"meta", text:c.description_fiche ? "Extrait de la fiche détaillée :" : "Extrait de l'annonce :"}));
+      zone.append(el("p", {class:"extrait", text:c.extrait}));
+    } else {
+      zone.append(el("p", {class:"meta", text:"Aucun extrait de description disponible (fiche non récupérée ou annonce sans description)."}));
+    }
+    if (c.titre) zone.append(el("p", {class:"meta"}, "Titre de l'annonce : ", c.titre));
+    var membres = c.membres || [];
+    if (membres.length > 1 && c.liens && c.liens.length > 1){
+      zone.append(el("p", {class:"meta", text:"Même voiture repérée sur " + c.liens.length + " sites (regroupée) : " + c.liens.map(function(l){ return l.nom; }).join(", ")}));
+    }
+    if (c.a_ecarter && c.raisons_ecart && c.raisons_ecart.length){
+      zone.append(el("p", {class:"meta"}, "Écartée : ", el("b", {text:c.raisons_ecart.join(", ")})));
+    }
+    if (c.alertes && c.alertes.length){
+      zone.append(el("p", {class:"meta"}, "Alertes (non rédhibitoires) : ", el("b", {text:c.alertes.join(" · ")})));
+    }
+    if (c.annee_alerte && c.annee_alerte_texte){
+      zone.append(el("p", {class:"meta"}, el("b", {text:c.annee_alerte_texte})));
+    }
+    if (c.absente_recherche){
+      zone.append(el("p", {class:"meta", text:"Absente de la recherche depuis le " + (c.absente_recherche_depuis || "?") + " mais fiche toujours en ligne (statut actif conservé)."}));
+    }
+    if (c.raison_classement) zone.append(el("p", {class:"meta"}, "Classement : ", c.raison_classement));
+    zone.append(el("p", {class:"meta"}, "Première vue : ", fmtDateHeure(c.premiere_vue), " · Dernière vérification : ", fmtDateHeure(c.derniere_verification)));
+    if (c.disparue_le) zone.append(el("p", {class:"meta", text:"Absente de la recherche depuis le " + c.disparue_le}));
+    if (c.supprimee_le) zone.append(el("p", {class:"meta", text:"Fiche retirée (404/410/redirigée) constatée le " + c.supprimee_le}));
+    if (c.notes_statut && c.notes_statut.length){
+      var ul = el("ul", {class:"passes"});
+      c.notes_statut.forEach(function(n){ ul.append(el("li", {text:fmtDateHeure(n.date) + " — " + n.statut + (n.message ? " : " + n.message : "")})); });
+      zone.append(el("p", {class:"meta", text:"Suivi du statut :"}), ul);
+    }
+    det.append(zone);
+    return det;
+  }
+  function carte(c){
+    var art = el("article", {class:"fiche", "aria-label": (c.modele || "Annonce") + (c.annee ? " " + c.annee : "")});
+    art.append(blocPhoto(c));
+    var corps = el("div", {class:"corps"});
+    var ligne = el("div", {class:"etat-ligne"});
+    ligne.append(el("span", {class:"modele", text:nomModele(c)}));
+    ligne.append(el("span", {class:classeGen(c), text:libelleGeneration(c)}));
+    if (c.nouveau) ligne.append(el("span", {class:"gen", text:"Nouveau"}));
+    if (c.non_reverifiee) ligne.append(el("span", {class:"gen gen--a-confirmer", text:"Non revérifiée"}));
+    if (c.absente_recherche) ligne.append(el("span", {class:"gen gen--a-confirmer", text:"Absente de la recherche"}));
+    corps.append(ligne);
+    corps.append(el("p", {class:"titre", text:c.titre || "(sans titre)"}));
+    corps.append(ligneSpecs(c));
+    var lieu = [c.ville, c.pays_nom || c.pays].filter(function(x){ return !!x; }).join(", ");
+    corps.append(el("p", {class:"lieu", text:lieu || "Localisation non précisée"}));
+    corps.append(blocPrix(c));
+    corps.append(blocTotal(c));
+    var dr = blocDrapeaux(c);
+    if (dr) corps.append(dr);
+    var ev = blocEvolution(c);
+    if (ev) corps.append(ev);
+    if (c.non_reverifiee){
+      var nonrev = el("p", {class:"evol", text:"Source indisponible ou en erreur lors de la dernière passe : statut non revérifié" + (c.non_reverifiee_depuis ? " depuis le " + c.non_reverifiee_depuis : "") + "."});
+      corps.append(nonrev);
+    }
+    corps.append(blocActions(c));
+    corps.append(blocDetails(c));
+    art.append(corps);
+    return art;
+  }
+
+  /* ---------- vues ---------- */
+  function rendreEntete(){
+    var d = etat.data; if (!d) return;
+    var p = d.passe || {};
+    $("#date-passe").textContent = fmtDateHeure(p.fin || p.debut || d.genere);
+    var j = joursDepuis(p.fin || p.debut || d.genere);
+    $("#age-passe").textContent = j === null ? "" : (j <= 0 ? "aujourd'hui" : "il y a " + j + " jour" + (j > 1 ? "s" : ""));
+    var al = $("#alertes"); al.textContent = "";
+    if (d.erreur){
+      al.append(el("p", {class:"alerte", role:"alert"}, el("b", {text:"Passe en échec : "}), String(d.erreur)));
+    } else if (j !== null && j > (d.jours_alerte || 8)){
+      al.append(el("p", {class:"alerte", role:"alert"}, el("b", {text:"Dernier passage il y a " + j + " jours. "}), "Relancer la veille (python veille.py) pour actualiser."));
+    }
+    if (p.resultat && p.resultat !== "fait" && !d.erreur){
+      var enEchec = (d.sources || []).filter(function(s){ return s.etat === "bloque" || s.etat === "panne" || s.etat === "erreur" || s.etat === "partiel"; });
+      var noms = enEchec.map(function(s){ return s.nom + " (" + (s.etat === "bloque" ? "bloqué" : s.etat) + ")"; }).join(", ");
+      al.append(el("p", {class:"alerte"}, el("b", {text:"Dernière passe : " + libResultat(p.resultat) + (noms ? " — " + noms : "") + ". "}), "Hors périmètre, le reste a été vérifié ; les annonces des sources en échec gardent leur statut et sont marquées « non revérifiée ». Une lecture incomplète ne déduit aucune disparition."));
+    }
+    var cartes = d.cartes || [];
+    var compte = function(v, verd){ return cartes.filter(function(c){ return c.vue === v && (verd ? c.verdict === verd : true); }).length; };
+    var nb = compte("selection", "Dans le budget"), nl = compte("selection", "Limite"), np = compte("selection", "Proche, justifié");
+    var ec = cartes.filter(function(c){ return c.vue === "hors_budget" || c.vue === "a_confirmer" || c.vue === "ecartee"; }).length;
+    var ext = compte("extension");
+    var nouv = cartes.filter(function(c){ return c.nouveau; }).length;
+    var s = $("#synthese"); s.textContent = "";
+    s.append(el("b", {text:String(nb)}), " dans le budget", el("span", {class:"sep", text:"·"}), String(nl) + " limite" + (nl > 1 ? "s" : ""), el("span", {class:"sep", text:"·"}), String(np) + " proche" + (np > 1 ? "s" : "") + " justifié" + (np > 1 ? "s" : ""), el("span", {class:"sep", text:"·"}), String(ec) + " écartée" + (ec > 1 ? "s" : "") + "/hors budget", el("span", {class:"sep", text:"·"}), String(ext) + " même esprit", el("span", {class:"sep", text:"·"}), String(nouv) + " nouvelle" + (nouv > 1 ? "s" : ""));
+    $("#n-selection").textContent = compte("selection");
+    $("#n-extension").textContent = ext;
+    $("#n-ecartees").textContent = ec;
+    $("#n-disparues").textContent = (d.disparues || []).length;
+    var pied = $("#pied"); pied.textContent = "";
+    pied.append("Estimation d'importation, pas un devis. Taux : " + (d.taux && d.taux.date ? d.taux.date + " — " + d.taux.source : "non précisé") + ". Données générées le " + fmtDateHeure(d.genere) + ". L'offre est celle des sites sources ; vérifier chaque annonce avant tout engagement.");
+  }
+  function remplirFiltres(){
+    var d = etat.data; if (!d) return;
+    var selB = $("#filtre-marque"), selM = $("#filtre-modele"), selP = $("#filtre-pays");
+    var marques = {}, modeles = {}, pays = {};
+    (d.cartes || []).concat(d.disparues || []).forEach(function(c){
+      if (c.marque) marques[c.marque] = true;
+      if (c.modele) modeles[c.modele] = true;
+      if (c.pays) pays[c.pays] = (c.pays_nom || c.pays);
+    });
+    var gardeB = selB.value, gardeM = selM.value, gardeP = selP.value;
+    selB.textContent = ""; selB.append(el("option", {value:"", text:"Toutes"}));
+    Object.keys(marques).sort(function(a,b){ return a.localeCompare(b, "fr"); }).forEach(function(m){ selB.append(el("option", {value:m, text:m})); });
+    selM.textContent = ""; selM.append(el("option", {value:"", text:"Tous"}));
+    Object.keys(modeles).sort().forEach(function(m){ selM.append(el("option", {value:m, text:m})); });
+    selP.textContent = ""; selP.append(el("option", {value:"", text:"Tous"}));
+    Object.keys(pays).sort(function(a,b){ return String(pays[a]).localeCompare(String(pays[b])); }).forEach(function(p){ selP.append(el("option", {value:p, text:pays[p] + " (" + p + ")"})); });
+    selB.value = marques[gardeB] ? gardeB : ""; selM.value = modeles[gardeM] ? gardeM : ""; selP.value = pays[gardeP] ? gardeP : "";
+    etat.marque = selB.value; etat.modele = selM.value; etat.pays = selP.value;
+  }
+  function rendre(){
+    var d = etat.data, contenu = $("#contenu");
+    contenu.textContent = "";
+    if (!d){
+      contenu.append(el("p", {class:"vide", text:"Aucune donnée chargée pour l'instant."}));
+      return;
+    }
+    var estSuivi = etat.vue === "suivi";
+    $("#controles").style.display = estSuivi ? "none" : "";
+    $("#note-vue").style.display = (estSuivi || etat.vue === "disparues") ? "none" : "";
+    document.querySelectorAll(".onglet").forEach(function(b){
+      if (b.getAttribute("data-vue") === etat.vue) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    if (estSuivi){ rendreSuivi(contenu); return; }
+    if (etat.vue === "extension"){
+      var ex = (d.extension || {});
+      $("#note-vue").textContent = ex.raison || "";
+    } else if (etat.vue === "selection"){
+      $("#note-vue").textContent = "Priorité absolue : GS300 / GS400 / GS430 S160 (1997–2005), actives, sans défaut rédhibitoire, dans le budget ou proches justifiées. Tri « pertinence » : verdict, puis alertes, puis kilométrage. Utiliser Marque / Modèle pour filtrer et « Marque » pour trier par constructeur.";
+    } else if (etat.vue === "ecartees"){
+      $("#note-vue").textContent = "Hors budget, génération à confirmer (GS300 2005 sans puissance, GS430 2005, année contredite), et annonces écartées (accidentée, en panne, pièces, sans papiers, conduite à droite). Les modèles « même esprit » hors budget ou écartés restent suivis dans le registre sans être affichés ici.";
+    } else if (etat.vue === "disparues"){
+      $("#note-vue").textContent = "Annonces absentes d'une recherche réussie : « possiblement supprimée » (fiche non concluante) ou « supprimée » (fiche 404/410/redirigée). Une annonce réapparue repasse en active.";
+    }
+    var liste = filtrer(cartesVue(etat.vue));
+    liste = trier(liste);
+    if (!liste.length){
+      var msg = etat.favoris ? "Aucun favori dans cette vue. Retirer le filtre « Favoris seulement »." : "Aucune annonce dans cette vue pour ces filtres.";
+      contenu.append(el("p", {class:"vide", text:msg}));
+      return;
+    }
+    var zone = el("div", {class:"liste"});
+    liste.forEach(function(c){ zone.append(carte(c)); });
+    contenu.append(zone);
+  }
+  function ligneHyp(label, valeur){
+    return el("tr", null, el("td", {text:label}), el("td", {text:valeur}));
+  }
+  function rendreSuivi(contenu){
+    var d = etat.data, zone = el("div", {class:"suivi"});
+    /* semaines */
+    zone.append(el("h2", {text:"Semaines ISO — passages faits / non faits"}));
+    var ulS = el("ul", {class:"semaines", "aria-label":"Semaines ISO"});
+    (d.semaines || []).forEach(function(s){
+      ulS.append(el("li", {class:"semaine " + (s.fait ? "semaine--fait" : "semaine--non"), text:s.semaine + " · " + (s.fait ? "fait" : "NON FAIT")}));
+    });
+    zone.append(ulS);
+    zone.append(el("p", {class:"meta", text:"Chaque semaine ISO depuis la première passe doit contenir au moins un passage réussi (fait) ou partiel. « NON FAIT » signale une semaine manquée."}));
+    /* sources */
+    zone.append(el("h2", {text:"Sources et état"}));
+    var ul = el("ul", {class:"tab-sources"});
+    (d.sources || []).forEach(function(s){
+      var li = el("li");
+      li.append(el("span", {class:"nom", text:s.nom}));
+      li.append(el("span", {class:"etat etat--" + (s.etat === "ok" ? "ok" : s.etat === "bloque" ? "bloque" : (s.etat === "panne" || s.etat === "erreur" || s.etat === "partiel") ? s.etat : "non"), text:s.etat + " · " + (s.n || 0)}));
+      if (s.message) li.append(el("span", {class:"msg", text:s.message}));
+      var lu = urlSure(s.lien_manuel);
+      if (lu) li.append(el("span", {class:"msg"}, el("a", {href:lu, target:"_blank", rel:"noopener noreferrer", text:"Recherche manuelle sur " + s.nom})));
+      ul.append(li);
+    });
+    zone.append(ul);
+    zone.append(el("h2", {text:"Sources bloquées (non contournées)"}));
+    zone.append(el("p", {class:"meta", text:"403 / captcha / rendu JavaScript : la veille ne contourne pas. Liens de recherche manuelle :"}));
+    var ulB = el("ul", {class:"tab-sources"});
+    (d.sources_bloquees || []).forEach(function(s){
+      var li = el("li");
+      li.append(el("span", {class:"nom", text:s.nom}));
+      li.append(el("span", {class:"etat etat--bloque", text:"bloqué"}));
+      var lu = urlSure(s.lien);
+      if (lu) li.append(el("span", {class:"msg"}, el("a", {href:lu, target:"_blank", rel:"noopener noreferrer", text:"Chercher à la main"}), " — " + (s.note || "")));
+      ulB.append(li);
+    });
+    zone.append(ulB);
+    if ((d.sources_non_integrees || []).length){
+      zone.append(el("h2", {text:"Sources non intégrées"}));
+      var ulN = el("ul", {class:"tab-sources"});
+      d.sources_non_integrees.forEach(function(s){
+        var li = el("li");
+        li.append(el("span", {class:"nom", text:s.nom}), el("span", {class:"etat etat--non", text:"non intégré"}));
+        var lu = urlSure(s.lien);
+        if (lu) li.append(el("span", {class:"msg"}, el("a", {href:lu, target:"_blank", rel:"noopener noreferrer", text:"Ouvrir la recherche"}), " — " + (s.note || "")));
+        ulN.append(li);
+      });
+      zone.append(ulN);
+    }
+    /* hypothèses */
+    var h = d.hypotheses || {};
+    zone.append(el("h2", {text:"Hypothèses de coût (estimation)"}));
+    zone.append(el("p", {class:"meta", text:"Tous les montants sont des fourchettes indicatives (bas–haut), pas des devis. Non compris : remise en état, courroie, pneus, imprévus, trajet de visite."}));
+    var tHyp = el("table", {class:"table-hyp"});
+    var tb = el("tbody");
+    tb.append(ligneHyp("Budget total visé", fmtEur(d.budget) + " (proche justifié jusqu'à " + fmtEur(d.budget_proche) + " de bas de fourchette, avec motif)"));
+    var tr = h.transport || {};
+    Object.keys(tr).forEach(function(k){
+      if (k === "defaut") return;
+      tb.append(ligneHyp("Transport / rapatriement " + k + (h.devises ? "" : ""), fmtInt(tr[k][0]) + " – " + fmtInt(tr[k][1]) + "\u00a0€"));
+    });
+    if (tr["defaut"]) tb.append(ligneHyp("Transport (pays d'origine inconnu)", fmtInt(tr["defaut"][0]) + " – " + fmtInt(tr["defaut"][1]) + "\u00a0€"));
+    var cv = h.cv || {};
+    Object.keys(cv).forEach(function(k){ tb.append(ligneHyp("Chevaux fiscaux indicatifs " + k, cv[k][0] === cv[k][1] ? cv[k][0] + " CV" : cv[k][0] + " – " + cv[k][1] + " CV")); });
+    if (h.carte_grise) tb.append(ligneHyp("Carte grise : CV × demi-tarif régional + frais", h.carte_grise.demi_tarif_regional[0] + " – " + h.carte_grise.demi_tarif_regional[1] + " €/CV + " + h.carte_grise.frais + " €"));
+    if (h.coc) tb.append(ligneHyp("COC / attestation de conformité (hors France)", fmtInt(h.coc[0]) + " – " + fmtInt(h.coc[1]) + "\u00a0€"));
+    if (h.controle_technique) tb.append(ligneHyp("Contrôle technique", fmtInt(h.controle_technique[0]) + " – " + fmtInt(h.controle_technique[1]) + "\u00a0€"));
+    if (h.transit) tb.append(ligneHyp("Plaques de transit / assurance trajet (hors France)", fmtInt(h.transit[0]) + " – " + fmtInt(h.transit[1]) + "\u00a0€"));
+    tb.append(ligneHyp("Quitus fiscal (obligatoire)", "gratuit"));
+    tb.append(ligneHyp("Droits de douane / TVA (occasion UE > 6 mois et > 6 000 km)", "0 €"));
+    if (h.norvege) tb.append(ligneHyp("Norvège (hors UE)", Math.round(h.norvege.droits * 100) + " % de droits puis " + Math.round(h.norvege.tva * 100) + " % de TVA sur (prix + transport + droits)"));
+    if (h.malus) tb.append(ligneHyp("Malus CO2 (1re immatriculation avant le " + h.malus.premiere_immatriculation_avant + ")", "0 €"));
+    tHyp.append(tb);
+    zone.append(tHyp);
+    if (h.malus && urlSure(h.malus.source)) zone.append(el("p", {class:"meta"}, "Source malus : ", el("a", {href:h.malus.source, target:"_blank", rel:"noopener noreferrer", text:"service-public.gouv.fr — F35947"})));
+    var dev = h.devises || {};
+    zone.append(el("p", {class:"meta", text:"Taux de change : " + (dev.date || "?") + " — " + (dev.source || "?") + (dev.taux ? " (1 € = " + Object.keys(dev.taux).slice(0, 6).map(function(k){ return dev.taux[k] + " " + k; }).join(", ") + " …)" : "")}));
+    /* passages */
+    zone.append(el("h2", {text:"Derniers passages"}));
+    var ulP = el("ul", {class:"passes"});
+    (d.passes || []).forEach(function(p){
+      ulP.append(el("li", {text:(p.debut || "?") + " → " + (p.fin || "?") + " · " + libResultat(p.resultat) + " · nouvelles " + (p.nouvelles || 0) + " · baisses " + (p.baisses || 0) + " · disparues " + (p.disparues || 0) + (p.erreur ? " · " + p.erreur : "")}));
+    });
+    zone.append(ulP);
+    if (d.hors_perimetre && d.hors_perimetre.total){
+      zone.append(el("p", {class:"meta", text:"Hors périmètre mémorisé pour éviter les doublons (hybrides, autres modèles, non classés) : " + d.hors_perimetre.total + " annonce(s)."}));
+    }
+    if (d.extension) zone.append(el("p", {class:"meta", text:"Extension « Même esprit » : " + (d.extension.raison || "")}));
+    contenu.append(zone);
+  }
+
+  /* ---------- chargement ---------- */
+  function charger(){
+    var msg = $("#synthese");
+    return fetch("./data.json", {cache:"no-store"}).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(d){
+      etat.data = d;
+      remplirFiltres();
+      rendreEntete();
+      rendre();
+    }).catch(function(e){
+      if (!etat.data){
+        msg.textContent = "Impossible de charger data.json (" + e.message + "). Hors ligne ? Les dernières données en cache s'afficheront si disponibles.";
+        $("#contenu").textContent = "";
+        $("#contenu").append(el("p", {class:"vide", text:"Aucune donnée en cache. Se reconnecter au serveur de la veille."}));
+      } else {
+        var al = $("#alertes");
+        al.append(el("p", {class:"alerte", role:"alert", text:"Actualisation impossible (" + e.message + ") : affichage des dernières données chargées."}));
+      }
+    });
+  }
+  document.querySelectorAll(".onglet").forEach(function(b){
+    b.addEventListener("click", function(){
+      etat.vue = b.getAttribute("data-vue");
+      try { history.replaceState(null, "", "#" + etat.vue); } catch(e){}
+      rendre();
+    });
+  });
+  $("#tri").addEventListener("change", function(e){ etat.tri = e.target.value; rendre(); });
+  $("#filtre-marque").addEventListener("change", function(e){ etat.marque = e.target.value; rendre(); });
+  $("#filtre-modele").addEventListener("change", function(e){ etat.modele = e.target.value; rendre(); });
+  $("#filtre-pays").addEventListener("change", function(e){ etat.pays = e.target.value; rendre(); });
+  $("#filtre-favoris").addEventListener("click", function(e){
+    etat.favoris = !etat.favoris;
+    e.currentTarget.setAttribute("aria-pressed", etat.favoris ? "true" : "false");
+    rendre();
+  });
+  $("#rafraichir").addEventListener("click", function(){ charger(); });
+  if ("serviceWorker" in navigator){
+    window.addEventListener("load", function(){ navigator.serviceWorker.register("./sw.js").catch(function(){}); });
+  }
+  charger();
+})();
+</script>
+</body>
+</html>
