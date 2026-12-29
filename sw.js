@@ -1,6 +1,6 @@
 // Service worker Veille GS — réseau d'abord pour data.json et index.html (repli cache),
 // cache-first pour la coquille ; les photos externes ne sont jamais mises en cache.
-const VERSION = "veille-gs-v3";
+const VERSION = "veille-gs-v4";
 const COQUILLE = ["./", "./index.html", "./data.json", "./manifest.webmanifest", "./icone.svg"];
 const DELAI_RESEAU_MS = 8000;
 
